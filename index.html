@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fox Launcher</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="fox">F</div><div><b>FOX</b><small>LAUNCHER</small></div></div>
+    <div class="nav-label">MENU PRINCIPAL</div>
+    <button class="nav active" data-page="home">▣ <span>Início</span></button>
+    <button class="nav" data-page="versions">▤ <span>Versões</span></button>
+    <button class="nav" data-page="accounts">♙ <span>Contas</span></button>
+    <button class="nav" data-page="settings">⚙ <span>Configurações</span></button>
+    <div class="sidebar-bottom"><div class="avatar">F</div><div><b>Fox Launcher</b><small>0.1.0 • Alpha</small></div></div>
+  </aside>
+  <main class="main">
+    <header><div><span class="eyebrow">MINECRAFT JAVA EDITION</span><h1 id="page-title">Início</h1></div><div class="top-pill"><i></i> LAUNCHER ALPHA</div></header>
+    <section id="home" class="page show">
+      <div class="hero"><div class="hero-copy"><span class="eyebrow orange">SUA AVENTURA COMEÇA AQUI</span><h2>Seu Minecraft.<br><em>Suas regras.</em></h2><p>Escolha uma versão, deixe o Fox preparar os arquivos e entre no jogo.</p><button class="primary" id="play">▶ &nbsp; JOGAR</button></div><div class="hero-mark">FOX<span>BR132</span></div></div>
+      <div class="grid two">
+        <div class="panel"><div class="panel-head"><h3>VERSÃO SELECIONADA</h3><span class="tag">JAVA</span></div><select id="version-select"><option>Carregando versões...</option></select><div class="muted" id="version-status">Selecione uma versão para preparar o cliente automaticamente.</div></div>
+        <div class="panel"><div class="panel-head"><h3>PERFIL ATIVO</h3><span class="tag">CONTA</span></div><div class="account-line"><div class="avatar big">?</div><div><b id="account-name">Nenhuma conta</b><small id="account-type">Entre ou crie um perfil offline</small></div><button class="ghost" id="go-accounts">GERENCIAR</button></div></div>
+      </div>
+      <div class="panel log-panel"><div class="panel-head"><h3>ATIVIDADE</h3><span class="muted">LOG DO LAUNCHER</span></div><pre id="log">Fox Launcher iniciado. Escolha uma versão para começar.</pre></div>
+    </section>
+    <section id="versions" class="page"><div class="panel"><h3>VERSÕES DO MINECRAFT</h3><p class="muted">Versões release 1.12.x ou superiores. Ao selecionar, o Fox baixa automaticamente o manifesto, metadados e cliente oficial.</p><select id="version-select-2"></select><div id="version-status-2" class="muted"></div></div></section>
+    <section id="accounts" class="page"><div class="grid two">
+      <div class="panel"><h3>PERFIL OFFLINE</h3><p class="muted">Para mundos locais e servidores que aceitam jogadores offline. Não autentica em servidores premium.</p><label>Nome do jogador</label><input id="offline-name" maxlength="16" placeholder="SeuNick"><button class="primary full" id="offline-login">CRIAR PERFIL OFFLINE</button></div>
+      <div class="panel"><h3>CONTA ELY.BY</h3><p class="muted">Autenticação pela API oficial do Ely.by. Sua senha não é salva pelo Fox.</p><label>Usuário ou e-mail</label><input id="ely-user" autocomplete="username" placeholder="email ou usuário"><label>Senha</label><input id="ely-pass" type="password" autocomplete="current-password" placeholder="Senha Ely.by"><button class="primary full" id="ely-login">ENTRAR COM ELY.BY</button><small class="muted">O token de sessão é protegido pela criptografia do Windows.</small></div>
+    </div><div class="panel"><div class="panel-head"><h3>SESSÃO ATUAL</h3><button class="ghost" id="logout">SAIR DA CONTA</button></div><b id="session-name">Nenhuma sessão ativa</b></div></section>
+    <section id="settings" class="page"><div class="panel"><h3>CONFIGURAÇÕES</h3><label>Memória máxima</label><select id="ram"><option>2G</option><option selected>4G</option><option>6G</option><option>8G</option></select><label>Caminho do Java (opcional)</label><input id="java-path" placeholder="Deixe vazio para usar Java do sistema"><p class="muted">Java 8 é normalmente necessário para 1.12.x; versões recentes podem exigir Java mais novo. O Fox não instala Java nesta versão alpha.</p><button class="ghost" id="open-folder">ABRIR PASTA DO MINECRAFT</button></div></section>
+    <footer>FOX LAUNCHER <span>•</span> Projeto independente, não afiliado à Mojang ou Microsoft.</footer>
+  </main>
+</div><div id="toast" class="toast"></div><script src="renderer.js"></script>
+</body></html>
